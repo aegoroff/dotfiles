@@ -6,7 +6,7 @@ M.nvimtree = {
   },
 
   renderer = {
-    highlight_git = true,
+    highlight_git = "name",
     icons = {
       show = {
         git = true,

@@ -2,26 +2,13 @@ local overrides = require "configs.overrides"
 
 return {
   {
-    "nvchad/ui",
-    config = function()
-      require "nvchad"
-    end,
-  },
-  {
     "nvchad/base46",
     branch = "v3.0",
-    lazy = true,
-    build = function()
-      require("base46").load_all_highlights()
-    end,
   },
   {
     "folke/which-key.nvim",
-    lazy = false,
-    opts = function()
-      dofile(vim.g.base46_cache .. "whichkey")
-      return {}
-    end,
+    -- NvChad reads the base46 cache when this plugin loads.
+    event = "VeryLazy",
   },
   {
     "stevearc/conform.nvim",
@@ -70,6 +57,7 @@ return {
       ensure_installed = {
         "codelldb",
         "delve",
+        "js",
       },
     },
   },
@@ -78,9 +66,8 @@ return {
     branch = "main",
     build = ":TSUpdate",
     lazy = false,
-    opts = function()
-      return require "configs.treesitter"
-    end,
+    -- NvChad's :TSInstallAll reads spec.opts.ensure_installed directly.
+    opts = require "configs.treesitter",
     config = function(_, opts)
       require("nvim-treesitter").setup()
       require("nvim-treesitter").install(opts.ensure_installed)
@@ -274,7 +261,7 @@ return {
     -- shell builds inherit lazy's git.timeout (120s), too short to compile rustowl.
     -- Install from the plugin dir so rustup picks up its pinned nightly (rustc-dev).
     build = function(plugin)
-      local Async = require("lazy.async")
+      local Async = require "lazy.async"
       local done, result = false, nil
       vim.system({ "cargo", "install", "--locked", "--path", "." }, { cwd = plugin.dir }, function(r)
         result, done = r, true
@@ -288,15 +275,14 @@ return {
     end,
     ft = { "rust" },
     opts = function()
-      local installed = vim.fn.executable("rustowl") == 1
+      local installed = vim.fn.executable "rustowl" == 1
       if not installed then
-        vim.notify_once(
-          "rustowl: binary not found. Run `:Lazy build rustowl`.",
-          vim.log.levels.WARN
-        )
+        vim.notify_once("rustowl: binary not found. Run `:Lazy build rustowl`.", vim.log.levels.WARN)
       end
       return {
         auto_attach = installed,
+        -- RustOwl can ignore shutdown, blocking :lsp restart indefinitely.
+        client = { exit_timeout = 100 },
       }
     end,
   },

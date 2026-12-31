@@ -1,4 +1,4 @@
-local dap = require("dap")
+local dap = require "dap"
 
 local function zig_program()
   local root = vim.fn.getcwd()
@@ -25,7 +25,7 @@ dap.adapters.codelldb = {
   type = "server",
   port = "${port}",
   executable = {
-    command = vim.fn.exepath("codelldb"),
+    command = "codelldb",
     args = { "--port", "${port}" },
   },
 }
@@ -33,9 +33,10 @@ dap.adapters.codelldb = {
 dap.adapters["pwa-node"] = {
   type = "server",
   host = "127.0.0.1",
-  port = 8123,
+  port = "${port}",
   executable = {
     command = "js-debug-adapter",
+    args = { "${port}", "127.0.0.1" },
   },
 }
 
@@ -66,7 +67,7 @@ dap.configurations.zig = {
     cwd = "${workspaceFolder}",
     stopOnEntry = false,
     args = function()
-      return vim.split(vim.fn.input("Args: "), "%s+", { trimempty = true })
+      return vim.split(vim.fn.input "Args: ", "%s+", { trimempty = true })
     end,
   },
   attach_codelldb,
@@ -90,7 +91,7 @@ dap.configurations.c = {
     cwd = "${workspaceFolder}",
     stopOnEntry = false,
     args = function()
-      return vim.split(vim.fn.input("Args: "), "%s+", { trimempty = true })
+      return vim.split(vim.fn.input "Args: ", "%s+", { trimempty = true })
     end,
   },
   attach_codelldb,

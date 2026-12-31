@@ -60,7 +60,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
     map("n", "K", function()
       vim.lsp.buf.hover { border = padded_border }
-    end, { buffer = args.buf, desc = "LSP hover" })
+    end, { buf = args.buf, desc = "LSP hover" })
   end,
 })
 
@@ -104,42 +104,42 @@ end, { desc = "Debug step into" })
 map("n", "<F12>", function()
   require("dap").step_out()
 end, { desc = "Debug step out" })
-map("n", "<leader>dus", function ()
-    local widgets = require('dap.ui.widgets');
-    local sidebar = widgets.sidebar(widgets.scopes);
-    sidebar.open();
+map("n", "<leader>dus", function()
+  local widgets = require "dap.ui.widgets"
+  local sidebar = widgets.sidebar(widgets.scopes)
+  sidebar.open()
 end, { desc = "Open debugging sidebar" })
 map("n", "<leader>gl", ":Flog<CR>", { desc = "Git Log" })
 map("n", "<leader>gf", ":DiffviewFileHistory<CR>", { desc = "Git File History" })
 map("n", "<leader>gc", ":DiffviewOpen HEAD~1<CR>", { desc = "Git Last Commit" })
 map("n", "<leader>tt", function()
-    require("neotest").run.run()
+  require("neotest").run.run()
 end, { desc = "Run nearest test" })
 
 map("n", "<leader>tf", function()
-    require("neotest").run.run(vim.fn.expand "%")
+  require("neotest").run.run(vim.fn.expand "%")
 end, { desc = "Run file test" })
 
 map("n", "<leader>ta", function()
-    require("neotest").run.run(vim.uv.cwd())
+  require("neotest").run.run(vim.uv.cwd())
 end, { desc = "Run All Test Files" })
 
 map("n", "<leader>td", function()
-    require("neotest").run.run({ strategy = "dap" })
+  require("neotest").run.run { strategy = "dap" }
 end, { desc = "Debug nearest test" })
 
 map("n", "<leader>to", ":Neotest output<CR>", { desc = "Test output" })
 map("n", "<leader>ts", ":Neotest summary<CR>", { desc = "Test summary" })
 
 map("n", "<leader>rcu", function()
-    require('crates').upgrade_all_crates()
+  require("crates").upgrade_all_crates()
 end, { desc = "Upgrade crates" })
 
 map("n", "<leader>nu", function()
-    require("package-info").update()
+  require("package-info").update()
 end, { desc = "Update dependency" })
 
 map("n", "<leader>lg", "<cmd>LazyGit<cr>", { desc = "LazyGit" })
-map("n", "<leader>lt", function ()
+map("n", "<leader>lt", function()
   require("gitui").open()
 end, { desc = "Gitui" })

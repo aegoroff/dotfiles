@@ -1,5 +1,5 @@
-local bqf = require('bqf')
+local bqf = require "bqf"
 
-bqf.setup({
-  auto_enable = true
-})
+bqf.setup {
+  auto_enable = true,
+}

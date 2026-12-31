@@ -1,7 +1,7 @@
 local function map(lhs, cmd, desc)
   vim.keymap.set("n", lhs, function()
     vim.cmd.RustLsp(cmd)
-  end, { buffer = true, desc = desc })
+  end, { buf = 0, desc = desc })
 end
 
 map("<leader>a", "codeAction", "Rust LSP code action") -- supports rust-analyzer's grouping

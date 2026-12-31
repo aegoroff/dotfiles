@@ -24,6 +24,8 @@ local ts_inlay_hints = {
   enumMemberValues = { enabled = true },
 }
 
+vim.lsp.config("angularls", { workspace_required = true })
+
 vim.lsp.config("vtsls", {
   settings = {
     typescript = { inlayHints = ts_inlay_hints },
@@ -98,9 +100,7 @@ vim.lsp.config("bashls", {
   end,
 })
 
-for _, lsp in ipairs(servers) do
-  vim.lsp.enable(lsp)
-end
+vim.lsp.enable(servers)
 
 ---@param client vim.lsp.Client
 ---@param bufnr integer
@@ -134,7 +134,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       return
     end
     local function map(lhs, rhs, desc)
-      vim.keymap.set("n", lhs, rhs, { buffer = args.buf, desc = desc })
+      vim.keymap.set("n", lhs, rhs, { buf = args.buf, desc = desc })
     end
 
     if client.name == "clangd" then
