@@ -3,6 +3,7 @@
   "LuaSnip": { "branch": "master", "commit": "8f449f085441b134cc7c14f7b4cb55b881f6871a" },
   "NvChad": { "branch": "v2.5", "commit": "0805d9bd5aec61ce568dc39025464180bb71affe" },
   "base46": { "branch": "v3.0", "commit": "97b5c1ad2e4d1d41b7bd0fa95aa10e73e5a13237" },
+  "blink.cmp": { "branch": "main", "commit": "78336bc89ee5365633bcf754d93df01678b5c08f" },
   "conform.nvim": { "branch": "master", "commit": "d016443b1275c990cb7b278777e1129ee403191f" },
   "crates.nvim": { "branch": "main", "commit": "3bd4d3b3f12b9bc63fe9863f10551d168f7109ff" },
   "diffview.nvim": { "branch": "main", "commit": "4516612fe98ff56ae0415a259ff6361a89419b0a" },
