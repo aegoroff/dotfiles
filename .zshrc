@@ -33,3 +33,10 @@ export PATH=/home/egr/.opencode/bin:$PATH
 
 # Added by codebase-memory-mcp install
 export PATH="/home/egr/.local/bin:$PATH"
+
+# kimi-code
+export PATH="/home/egr/.kimi-code/bin:$PATH"
+
+# Qwen Code PATH block begin
+export PATH='/home/egr/.local/bin':$PATH
+# Qwen Code PATH block end
